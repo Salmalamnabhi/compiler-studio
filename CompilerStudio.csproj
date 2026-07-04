@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>CompilerStudio</AssemblyName>
+    <RootNamespace>CompilerStudio</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="AvalonEdit" Version="6.3.0.90"/>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Syntax\CustomLang.xshd"/>
+  </ItemGroup>
+</Project>

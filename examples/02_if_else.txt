@@ -1,0 +1,7 @@
+int $x$, $y$, $max$;
+$x$ = 10;
+$y$ = 20;
+if ($x$ > $y$) then
+  $max$ = $x$;
+else
+  $max$ = $y$;

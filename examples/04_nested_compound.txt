@@ -1,0 +1,11 @@
+int $x$, $y$, $z$, $result$;
+$x$ = 10;
+$y$ = 5;
+$z$ = 2;
+if ($x$ > $y$) then begin
+  $result$ = $x$ * $z$;
+  $result$ = $result$ + $y$;
+end else begin
+  $result$ = $y$ * $z$;
+  $result$ = $result$ + $x$;
+end;

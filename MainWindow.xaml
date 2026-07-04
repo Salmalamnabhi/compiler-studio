@@ -1,0 +1,527 @@
+<Window x:Class="CompilerStudio.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ae="clr-namespace:ICSharpCode.AvalonEdit;assembly=ICSharpCode.AvalonEdit"
+        Title="Compiler Studio — by Salma"
+        Width="1450" Height="860"
+        MinWidth="900" MinHeight="600"
+        Background="#12121E">
+
+  <Window.Resources>
+
+    <!-- ── Section label in sidebar ── -->
+    <Style x:Key="SectionLabel" TargetType="TextBlock">
+      <Setter Property="Foreground"  Value="#585B70"/>
+      <Setter Property="FontSize"    Value="10"/>
+      <Setter Property="FontFamily"  Value="Segoe UI"/>
+      <Setter Property="FontWeight"  Value="SemiBold"/>
+      <Setter Property="Margin"      Value="0,0,0,3"/>
+    </Style>
+
+    <!-- ── Sidebar button (normal) ── -->
+    <Style x:Key="SidebarBtn" TargetType="Button">
+      <Setter Property="Background"   Value="#252540"/>
+      <Setter Property="Foreground"   Value="#CDD6F4"/>
+      <Setter Property="FontSize"     Value="11"/>
+      <Setter Property="FontFamily"   Value="Segoe UI"/>
+      <Setter Property="Padding"      Value="6,5"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Cursor"       Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="bg" Background="{TemplateBinding Background}"
+                    CornerRadius="4" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="bg" Property="Background" Value="#313244"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="bg" Property="Opacity" Value="0.7"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- ── Sidebar accent button (Compile) ── -->
+    <Style x:Key="SidebarBtnAccent" TargetType="Button" BasedOn="{StaticResource SidebarBtn}">
+      <Setter Property="Background"  Value="#89B4FA"/>
+      <Setter Property="Foreground"  Value="#1E1E2E"/>
+      <Setter Property="FontWeight"  Value="Bold"/>
+    </Style>
+
+    <!-- ── Tab button (inactive) ── -->
+    <Style x:Key="TabBtn" TargetType="Button">
+      <Setter Property="Background"   Value="Transparent"/>
+      <Setter Property="Foreground"   Value="#585B70"/>
+      <Setter Property="FontSize"     Value="12"/>
+      <Setter Property="FontFamily"   Value="Segoe UI"/>
+      <Setter Property="Padding"      Value="14,7"/>
+      <Setter Property="Margin"       Value="1,0"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Cursor"       Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border Background="{TemplateBinding Background}"
+                    CornerRadius="4"
+                    Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- ── Run button ── -->
+    <Style x:Key="RunBtn" TargetType="Button">
+      <Setter Property="FontSize"    Value="11"/>
+      <Setter Property="FontFamily"  Value="Segoe UI"/>
+      <Setter Property="FontWeight"  Value="Bold"/>
+      <Setter Property="Foreground"  Value="#1E1E2E"/>
+      <Setter Property="Padding"     Value="13,5"/>
+      <Setter Property="Margin"      Value="3,0"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Cursor"      Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="bg"
+                    Background="{TemplateBinding Background}"
+                    CornerRadius="4"
+                    Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="bg" Property="Opacity" Value="0.78"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="bg" Property="Opacity" Value="0.55"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- ── DataGrid dark theme ── -->
+    <Style TargetType="DataGrid">
+      <Setter Property="Background"            Value="#1A1A2E"/>
+      <Setter Property="Foreground"            Value="#CDD6F4"/>
+      <Setter Property="BorderThickness"       Value="0"/>
+      <Setter Property="GridLinesVisibility"   Value="None"/>
+      <Setter Property="FontFamily"            Value="Consolas"/>
+      <Setter Property="FontSize"              Value="12"/>
+      <Setter Property="RowBackground"         Value="#1A1A2E"/>
+      <Setter Property="AlternatingRowBackground" Value="#20203A"/>
+      <Setter Property="ColumnHeaderHeight"    Value="26"/>
+      <Setter Property="AutoGenerateColumns"   Value="False"/>
+      <Setter Property="IsReadOnly"            Value="True"/>
+      <Setter Property="CanUserResizeRows"     Value="False"/>
+      <Setter Property="SelectionMode"         Value="Single"/>
+    </Style>
+    <Style TargetType="DataGridColumnHeader">
+      <Setter Property="Background"      Value="#2A2A4A"/>
+      <Setter Property="Foreground"      Value="#89B4FA"/>
+      <Setter Property="FontWeight"      Value="Bold"/>
+      <Setter Property="FontSize"        Value="11"/>
+      <Setter Property="Padding"         Value="8,4"/>
+      <Setter Property="BorderThickness" Value="0"/>
+    </Style>
+    <Style TargetType="DataGridCell">
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Background"      Value="Transparent"/>
+      <Setter Property="Foreground"      Value="#CDD6F4"/>
+    </Style>
+    <Style TargetType="DataGridRow">
+      <Setter Property="Background" Value="Transparent"/>
+    </Style>
+
+    <!-- ── Dark ListBox ── -->
+    <Style x:Key="DarkList" TargetType="ListBox">
+      <Setter Property="Background"    Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="FontFamily"    Value="Consolas"/>
+      <Setter Property="FontSize"      Value="12"/>
+      <Setter Property="Foreground"    Value="#CDD6F4"/>
+      <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto"/>
+    </Style>
+    <Style x:Key="DarkListItem" TargetType="ListBoxItem">
+      <Setter Property="Padding"          Value="8,2"/>
+      <Setter Property="Background"       Value="Transparent"/>
+      <Setter Property="BorderThickness"  Value="0"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+    </Style>
+
+  </Window.Resources>
+
+  <!-- ═══════════════════  ROOT GRID (main / splitter / bottom)  ═══════════════════ -->
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" MinHeight="380"/>
+      <RowDefinition Height="5"/>
+      <RowDefinition Height="180" MinHeight="80"/>
+    </Grid.RowDefinitions>
+
+    <!-- ──────────────────────  ROW 0 : MAIN CONTENT  ────────────────────── -->
+    <Grid Grid.Row="0">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="200" MinWidth="150"/>
+        <ColumnDefinition Width="4"/>
+        <ColumnDefinition Width="*"   MinWidth="280"/>
+        <ColumnDefinition Width="4"/>
+        <ColumnDefinition Width="360" MinWidth="260"/>
+      </Grid.ColumnDefinitions>
+
+      <!-- ═══════  SIDEBAR  ═══════ -->
+      <Grid Grid.Column="0" Background="#1A1A2E">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#181825" Padding="12,7">
+          <TextBlock Text="EXPLORER" Foreground="#89B4FA"
+                     FontSize="11" FontWeight="Bold" FontFamily="Segoe UI"/>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+          <StackPanel Margin="10,10,10,10">
+
+            <!-- Primary Actions -->
+            <TextBlock Text="Primary Actions" Style="{StaticResource SectionLabel}"/>
+            <Grid Margin="0,0,0,4">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition Width="4"/>
+                <ColumnDefinition/>
+              </Grid.ColumnDefinitions>
+              <Button Grid.Column="0" Content="Compile"
+                      Style="{StaticResource SidebarBtnAccent}" Click="BtnCompile_Click"/>
+              <Button Grid.Column="2" Content="Run Tests"
+                      Style="{StaticResource SidebarBtn}" Click="BtnRunTests_Click"/>
+            </Grid>
+            <Grid Margin="0,0,0,2">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition Width="4"/>
+                <ColumnDefinition/>
+              </Grid.ColumnDefinitions>
+              <Button Grid.Column="0" Content="Export"
+                      Style="{StaticResource SidebarBtn}" Click="BtnExportReport_Click"/>
+              <Button Grid.Column="2" Content="Output"
+                      Style="{StaticResource SidebarBtn}" Click="BtnOpenOutput_Click"/>
+            </Grid>
+
+            <!-- Project Files -->
+            <TextBlock Text="Project Files" Style="{StaticResource SectionLabel}" Margin="0,14,0,3"/>
+            <Grid Margin="0,0,0,4">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition Width="4"/>
+                <ColumnDefinition/>
+              </Grid.ColumnDefinitions>
+              <Button Grid.Column="0" Content="Open"
+                      Style="{StaticResource SidebarBtn}" Click="BtnOpen_Click"/>
+              <Button Grid.Column="2" Content="Save"
+                      Style="{StaticResource SidebarBtn}" Click="BtnSave_Click"/>
+            </Grid>
+            <Grid Margin="0,0,0,2">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition Width="4"/>
+                <ColumnDefinition/>
+              </Grid.ColumnDefinitions>
+              <Button Grid.Column="0" Content="Load Demo"
+                      Style="{StaticResource SidebarBtn}" Click="BtnLoadDemo_Click"/>
+              <Button Grid.Column="2" Content="Inspector"
+                      Style="{StaticResource SidebarBtn}" Click="BtnInspector_Click"/>
+            </Grid>
+
+            <!-- Layout -->
+            <TextBlock Text="Layout" Style="{StaticResource SectionLabel}" Margin="0,14,0,3"/>
+            <Grid Margin="0,0,0,2">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition Width="4"/>
+                <ColumnDefinition/>
+              </Grid.ColumnDefinitions>
+              <Button Grid.Column="0" Content="Editor"
+                      Style="{StaticResource SidebarBtn}" Click="BtnLayoutEditor_Click"/>
+              <Button Grid.Column="2" Content="Log"
+                      Style="{StaticResource SidebarBtn}" Click="BtnLayoutLog_Click"/>
+            </Grid>
+
+            <!-- Info -->
+            <TextBlock Text="Current File" Style="{StaticResource SectionLabel}" Margin="0,18,0,2"/>
+            <TextBlock x:Name="CurrentFileText" Text="Working from memory buffer"
+                       Foreground="#585B70" FontFamily="Consolas" FontSize="10"
+                       TextWrapping="Wrap"/>
+
+            <TextBlock Text="Compiler Path" Style="{StaticResource SectionLabel}" Margin="0,12,0,2"/>
+            <TextBlock x:Name="CompilerPathText" Text="Built-in (WPF Studio)"
+                       Foreground="#585B70" FontFamily="Consolas" FontSize="10"
+                       TextWrapping="Wrap"/>
+
+            <TextBlock Text="Last Output" Style="{StaticResource SectionLabel}" Margin="0,12,0,2"/>
+            <TextBlock x:Name="LastOutputText" Text="No exported session yet"
+                       Foreground="#585B70" FontFamily="Consolas" FontSize="10"
+                       TextWrapping="Wrap"/>
+
+          </StackPanel>
+        </ScrollViewer>
+      </Grid>
+
+      <!-- Splitter -->
+      <GridSplitter Grid.Column="1" Width="4" HorizontalAlignment="Stretch" Background="#0D0D1A"/>
+
+      <!-- ═══════  EDITOR  ═══════ -->
+      <Grid Grid.Column="2" Background="#1E1E2E">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#181825" Padding="14,7">
+          <Grid>
+            <TextBlock Text="EDITOR" Foreground="#89B4FA"
+                       FontSize="11" FontWeight="Bold" FontFamily="Segoe UI"
+                       VerticalAlignment="Center"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+              <Button Content="▶ Lex"       Background="#A6E3A1"
+                      Style="{StaticResource RunBtn}" Click="BtnLexical_Click"/>
+              <Button Content="▶ Parse"     Background="#89B4FA"
+                      Style="{StaticResource RunBtn}" Click="BtnSyntax_Click"/>
+              <Button Content="▶ Translate" Background="#F38BA8"
+                      Style="{StaticResource RunBtn}" Click="BtnTranslate_Click"/>
+            </StackPanel>
+          </Grid>
+        </Border>
+
+        <ae:TextEditor x:Name="Editor"
+                       Grid.Row="1"
+                       ShowLineNumbers="True"
+                       LineNumbersForeground="#45475A"
+                       FontFamily="Consolas"
+                       FontSize="13"
+                       Background="#1E1E2E"
+                       Foreground="#CDD6F4"
+                       Padding="4,4,0,0"/>
+      </Grid>
+
+      <!-- Splitter -->
+      <GridSplitter Grid.Column="3" Width="4" HorizontalAlignment="Stretch" Background="#0D0D1A"/>
+
+      <!-- ═══════  ARTIFACTS  ═══════ -->
+      <Grid Grid.Column="4" Background="#1A1A2E">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#181825" Padding="14,7">
+          <TextBlock Text="ARTIFACTS" Foreground="#89B4FA"
+                     FontSize="11" FontWeight="Bold" FontFamily="Segoe UI"/>
+        </Border>
+
+        <!-- Stats -->
+        <Border Grid.Row="1" Background="#1E1E2E" Padding="18,12"
+                BorderBrush="#252540" BorderThickness="0,0,0,1">
+          <StackPanel Orientation="Horizontal">
+            <StackPanel Margin="0,0,32,0">
+              <TextBlock Text="Errors"  Foreground="#585B70" FontSize="10" FontFamily="Segoe UI"/>
+              <TextBlock x:Name="StatErrors"    Text="0"
+                         Foreground="#F38BA8" FontSize="28" FontWeight="Bold" FontFamily="Segoe UI"/>
+            </StackPanel>
+            <StackPanel Margin="0,0,32,0">
+              <TextBlock Text="Tokens"  Foreground="#585B70" FontSize="10" FontFamily="Segoe UI"/>
+              <TextBlock x:Name="StatTokens"    Text="0"
+                         Foreground="#A6E3A1" FontSize="28" FontWeight="Bold" FontFamily="Segoe UI"/>
+            </StackPanel>
+            <StackPanel>
+              <TextBlock Text="Quads"   Foreground="#585B70" FontSize="10" FontFamily="Segoe UI"/>
+              <TextBlock x:Name="StatArtifacts" Text="0"
+                         Foreground="#89B4FA" FontSize="28" FontWeight="Bold" FontFamily="Segoe UI"/>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+
+        <!-- Tab row 1 -->
+        <Border Grid.Row="2" Background="#1E1E2E" Padding="8,5"
+                BorderBrush="#252540" BorderThickness="0,0,0,1">
+          <StackPanel Orientation="Horizontal">
+            <Button x:Name="Btn_ParseTree" Content="Parse Log" Tag="ParseTree" Style="{StaticResource TabBtn}" Click="Tab_Click"/>
+            <Button x:Name="Btn_Quads"     Content="Quads"     Tag="Quads"     Style="{StaticResource TabBtn}" Click="Tab_Click"/>
+            <Button x:Name="Btn_Tokens"    Content="Tokens"    Tag="Tokens"    Style="{StaticResource TabBtn}" Click="Tab_Click"/>
+          </StackPanel>
+        </Border>
+
+        <!-- Tab row 2 -->
+        <Border Grid.Row="3" Background="#1E1E2E" Padding="8,5"
+                BorderBrush="#252540" BorderThickness="0,0,0,2" Margin="0,0,0,2">
+          <StackPanel Orientation="Horizontal">
+            <Button x:Name="Btn_Symbols"   Content="Symbols"   Tag="Symbols"   Style="{StaticResource TabBtn}" Click="Tab_Click"/>
+            <Button x:Name="Btn_Summary"   Content="Summary"   Tag="Summary"   Style="{StaticResource TabBtn}" Click="Tab_Click"/>
+            <Button x:Name="Btn_Errors"    Content="Errors"    Tag="Errors"    Style="{StaticResource TabBtn}" Click="Tab_Click"/>
+          </StackPanel>
+        </Border>
+
+        <!-- Content views -->
+        <Grid Grid.Row="4">
+
+          <Border x:Name="View_Errors" Background="#1E1E2E">
+            <ListBox x:Name="ErrorsList" Style="{StaticResource DarkList}"
+                     ItemContainerStyle="{StaticResource DarkListItem}">
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                  <TextBlock Text="{Binding}" Foreground="#F38BA8"
+                             FontFamily="Consolas" FontSize="12" TextWrapping="Wrap" Margin="0,2"/>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </Border>
+
+          <Border x:Name="View_Tokens" Background="#1E1E2E" Visibility="Collapsed">
+            <ListBox x:Name="TokensList" Style="{StaticResource DarkList}"
+                     ItemContainerStyle="{StaticResource DarkListItem}">
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                  <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{Binding Cat}" Foreground="#585B70" Width="155"/>
+                    <TextBlock Text="{Binding Val}" Foreground="#CDD6F4" Width="80"/>
+                    <TextBlock Text="{Binding Loc}" Foreground="#45475A" Margin="10,0,0,0"/>
+                  </StackPanel>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </Border>
+
+          <Border x:Name="View_Quads" Background="#1E1E2E" Visibility="Collapsed">
+            <ListBox x:Name="QuadsList" Style="{StaticResource DarkList}"
+                     Foreground="#A6E3A1" ItemContainerStyle="{StaticResource DarkListItem}"/>
+          </Border>
+
+          <Border x:Name="View_Symbols" Background="#1E1E2E" Padding="6" Visibility="Collapsed">
+            <Grid>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="2*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+              </Grid.RowDefinitions>
+              <TextBlock Grid.Row="0" Text="Identifiers"
+                         Foreground="#585B70" FontSize="10" FontFamily="Segoe UI" Margin="4,4,0,4"/>
+              <DataGrid Grid.Row="1" x:Name="SymbolGrid">
+                <DataGrid.Columns>
+                  <DataGridTextColumn Header="Name"  Width="*"  Binding="{Binding Name}"/>
+                  <DataGridTextColumn Header="Type"  Width="55" Binding="{Binding Type}"/>
+                  <DataGridTextColumn Header="Value" Width="65" Binding="{Binding Value}"/>
+                </DataGrid.Columns>
+              </DataGrid>
+              <TextBlock Grid.Row="2" Text="Constants  /  Temp Variables"
+                         Foreground="#585B70" FontSize="10" FontFamily="Segoe UI" Margin="4,8,0,4"/>
+              <Grid Grid.Row="3">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition/>
+                  <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <ListBox Grid.Column="0" x:Name="ConstsList"
+                         Style="{StaticResource DarkList}" Foreground="#FAB387"
+                         ItemContainerStyle="{StaticResource DarkListItem}"/>
+                <ListBox Grid.Column="1" x:Name="TempsList"
+                         Style="{StaticResource DarkList}" Foreground="#CBA6F7"
+                         ItemContainerStyle="{StaticResource DarkListItem}"/>
+              </Grid>
+            </Grid>
+          </Border>
+
+          <Border x:Name="View_Summary" Background="#1E1E2E" Padding="14" Visibility="Collapsed">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+              <TextBlock x:Name="SummaryText"
+                         Foreground="#CDD6F4" FontFamily="Consolas" FontSize="12"
+                         TextWrapping="Wrap" LineHeight="20"/>
+            </ScrollViewer>
+          </Border>
+
+          <Border x:Name="View_ParseLog" Background="#1E1E2E" Visibility="Collapsed">
+            <ListBox x:Name="ParseLogList" Style="{StaticResource DarkList}"
+                     ItemContainerStyle="{StaticResource DarkListItem}"/>
+          </Border>
+
+        </Grid>
+      </Grid>
+
+    </Grid><!-- /Row 0 -->
+
+    <!-- ──────────────────────  ROW 1 : HORIZONTAL SPLITTER  ────────────────────── -->
+    <GridSplitter Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Center"
+                  Height="5" Background="#0D0D1A" Cursor="SizeNS"/>
+
+    <!-- ──────────────────────  ROW 2 : BOTTOM PANELS  ────────────────────── -->
+    <Grid Grid.Row="2" Background="#12121E">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+      </Grid.RowDefinitions>
+
+      <!-- Bottom header bar -->
+      <Border Grid.Row="0" Background="#181825" Padding="6,5">
+        <Grid>
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="PANELS" Foreground="#89B4FA"
+                       FontSize="10" FontWeight="Bold" FontFamily="Segoe UI"
+                       VerticalAlignment="Center" Margin="8,0,14,0"/>
+            <Button x:Name="BtnPanel_SessionLog"
+                    Content="Session Log" Tag="SessionLog"
+                    Style="{StaticResource TabBtn}" Click="PanelTab_Click"/>
+            <Button x:Name="BtnPanel_RecentFiles"
+                    Content="Recent Files" Tag="RecentFiles"
+                    Style="{StaticResource TabBtn}" Click="PanelTab_Click"/>
+            <Button x:Name="BtnPanel_SessionHistory"
+                    Content="Session History" Tag="SessionHistory"
+                    Style="{StaticResource TabBtn}" Click="PanelTab_Click"/>
+          </StackPanel>
+          <Button Content="Clear Log" HorizontalAlignment="Right"
+                  Style="{StaticResource RunBtn}"
+                  Background="#313244" Foreground="#CDD6F4"
+                  Click="BtnClearLog_Click"/>
+        </Grid>
+      </Border>
+
+      <!-- Bottom panel views -->
+      <Grid Grid.Row="1">
+
+        <Border x:Name="BottomView_Log" Background="#1A1A2E">
+          <ListBox x:Name="SessionLogList"
+                   Style="{StaticResource DarkList}"
+                   ItemContainerStyle="{StaticResource DarkListItem}"
+                   Foreground="#A6E3A1"/>
+        </Border>
+
+        <Border x:Name="BottomView_Files" Background="#1A1A2E" Visibility="Collapsed">
+          <ListBox x:Name="RecentFilesList"
+                   Style="{StaticResource DarkList}"
+                   ItemContainerStyle="{StaticResource DarkListItem}"
+                   Foreground="#89B4FA"/>
+        </Border>
+
+        <Border x:Name="BottomView_History" Background="#1A1A2E" Visibility="Collapsed">
+          <ListBox x:Name="SessionHistoryList"
+                   Style="{StaticResource DarkList}"
+                   ItemContainerStyle="{StaticResource DarkListItem}"
+                   Foreground="#CBA6F7"/>
+        </Border>
+
+      </Grid>
+    </Grid><!-- /Row 2 -->
+
+  </Grid><!-- /root grid -->
+</Window>
