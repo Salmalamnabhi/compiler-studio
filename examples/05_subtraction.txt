@@ -1,0 +1,5 @@
+int $a$, $b$, $diff$, $half$;
+$a$ = 20;
+$b$ = 8;
+$diff$ = $a$ - $b$;
+$half$ = $diff$ - 6;

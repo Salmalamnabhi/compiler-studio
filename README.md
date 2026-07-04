@@ -40,7 +40,7 @@ Supported constructs:
 - **Types**: `int`, `real`
 - **Declarations**: `int $a$, $b$;`
 - **Assignment**: `$x$ = <expr>;`
-- **Arithmetic**: `+`, `-`, `*`, `/` with proper precedence
+- **Arithmetic**: `+`, `-`, `*` with proper precedence
 - **Relational**: `>`, `<`, `>=`, `<=`, `==`, `!=`
 - **If / If-Else** with optional `begin...end` blocks
 - **While** loops: `while (<cond>) do begin ... end;`
@@ -146,6 +146,11 @@ The `examples/` folder contains ready-to-load programs:
 | `02_if_else.txt` | Conditional with single statements |
 | `03_while_loop.txt` | Loop with compound body |
 | `04_nested_compound.txt` | Nested if-else with begin...end blocks |
+| `05_subtraction.txt` | Subtraction operator |
+| `06_mixed_arithmetic.txt` | Mixed `+`, `-`, `*` with precedence |
+| `07_countdown.txt` | While loop counting down with `-` |
+
+See [LANGUAGE.md](LANGUAGE.md) for the full grammar, operator table, and IR reference.
 
 ---
 

@@ -566,6 +566,7 @@ public partial class MainWindow : Window
             if (state == 1 && c == '(') { _ptr++; _col++; return new("left bracket",        "("); }
             if (state == 1 && c == ')') { _ptr++; _col++; return new("right bracket",       ")"); }
             if (state == 1 && c == '+') { _ptr++; _col++; return new("add operator",        "+"); }
+            if (state == 1 && c == '-') { _ptr++; _col++; return new("sub operator",        "-"); }
             if (state == 1 && c == '*') { _ptr++; _col++; return new("mul operator",        "*"); }
 
             // ── two-char operators ─────────────────────────────────────────
@@ -666,6 +667,7 @@ public partial class MainWindow : Window
             if (state == 1 && c == '(') { ptr++; col++; Emit("left bracket",        "(", tl, tc); continue; }
             if (state == 1 && c == ')') { ptr++; col++; Emit("right bracket",       ")", tl, tc); continue; }
             if (state == 1 && c == '+') { ptr++; col++; Emit("add operator",        "+", tl, tc); continue; }
+            if (state == 1 && c == '-') { ptr++; col++; Emit("sub operator",        "-", tl, tc); continue; }
             if (state == 1 && c == '*') { ptr++; col++; Emit("mul operator",        "*", tl, tc); continue; }
 
             if (state == 1  && c == '<') { state = 31; tok += c; ptr++; col++; continue; }
@@ -815,6 +817,14 @@ public partial class MainWindow : Window
         {
             Print("[Syntax] Derivation: <Expression Prime> → + <Expression Item> <Expression Prime>");
             Match("add operator");
+            ParseExpressionItem();
+            ParseExpressionPrime();
+            return true;
+        }
+        if (_cur.Type == "sub operator")
+        {
+            Print("[Syntax] Derivation: <Expression Prime> → - <Expression Item> <Expression Prime>");
+            Match("sub operator");
             ParseExpressionItem();
             ParseExpressionPrime();
             return true;
@@ -1071,6 +1081,20 @@ public partial class MainWindow : Window
             Print("[Translation]: Generate quadruple for addition operation");
             tmp.Type  = "int";
             tmp.Value = (op1.AsInt() + op2.AsInt()).ToString();
+            return TranslateExpressionPrime(tmp);
+        }
+        if (_cur.Type == "sub operator")
+        {
+            Print("[Syntax]Derivation: <expression prime> → <subtraction operator> <term> <expression prime>");
+            Match("sub operator");
+            var op2 = TranslateExpressionItem();
+            if (op2.Name == "error") { Sem("Semantic error: <term> calculation error"); return op2; }
+            var tmp = _temps.Create();
+            Print("[Translation]: Create temporary variable for subtraction operation");
+            _qt.Add("-", op1.Name, op2.Name, tmp.Name);
+            Print("[Translation]: Generate quadruple for subtraction operation");
+            tmp.Type  = "int";
+            tmp.Value = (op1.AsInt() - op2.AsInt()).ToString();
             return TranslateExpressionPrime(tmp);
         }
         Print("[Syntax]Derivation: <expression prime>  → ε");
